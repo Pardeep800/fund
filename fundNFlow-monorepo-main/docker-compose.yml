@@ -1,0 +1,214 @@
+services:
+  # Redis only (using MongoDB Atlas)
+  redis:
+    image: redis:latest
+    container_name: fundnflow-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis123}
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-redis123}
+    networks:
+      - fundnflow-network
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: ./services/api-gateway/Dockerfile
+    container_name: fundnflow-api-gateway
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: ${API_GATEWAY_PORT:-5000}
+      MONGODB_URI: ${MONGODB_URI}
+      REDIS_URI: ${REDIS_URI:-redis://:${REDIS_PASSWORD:-redis123}@redis:6379}
+      JWT_SECRET: ${JWT_SECRET}
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL:-http://auth-service:5001}
+      VERIFICATION_SERVICE_URL: ${VERIFICATION_SERVICE_URL:-http://verification-service:5002}
+      NOTIFICATION_SERVICE_URL: ${NOTIFICATION_SERVICE_URL:-http://notification-service:5007}
+      DOCUMENT_SERVICE_URL: ${DOCUMENT_SERVICE_URL:-http://document-service:5003}
+      LOG_LEVEL: ${LOG_LEVEL}
+    ports:
+      - "${API_GATEWAY_PORT:-5000}:${API_GATEWAY_PORT:-5000}"
+    depends_on:
+      - redis
+    networks:
+      - fundnflow-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: ./services/auth-service/Dockerfile
+    container_name: fundnflow-auth-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: ${AUTH_SERVICE_PORT:-5001}
+      MONGODB_URI: ${MONGODB_URI}
+      REDIS_URI: ${REDIS_URI:-redis://:${REDIS_PASSWORD:-redis123}@redis:6379}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
+      REFRESH_TOKEN_EXPIRES_IN: ${REFRESH_TOKEN_EXPIRES_IN}
+      VERIFICATION_SERVICE_URL: ${VERIFICATION_SERVICE_URL:-http://verification-service:5002}
+      NOTIFICATION_SERVICE_URL: ${NOTIFICATION_SERVICE_URL:-http://notification-service:5007}
+      LOG_LEVEL: ${LOG_LEVEL}
+    ports:
+      - "${AUTH_SERVICE_PORT:-5001}:${AUTH_SERVICE_PORT:-5001}"
+    depends_on:
+      - redis
+    networks:
+      - fundnflow-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5001/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  verification-service:
+    build:
+      context: .
+      dockerfile: ./services/verification-service/Dockerfile
+    container_name: fundnflow-verification-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: ${VERIFICATION_SERVICE_PORT:-5002}
+      REDIS_URI: ${REDIS_URI:-redis://:${REDIS_PASSWORD:-redis123}@redis:6379}
+      MOCK_EXTERNAL_APIS: ${MOCK_EXTERNAL_APIS:-true}
+      LOG_LEVEL: ${LOG_LEVEL}
+    ports:
+      - "${VERIFICATION_SERVICE_PORT:-5002}:${VERIFICATION_SERVICE_PORT:-5002}"
+    depends_on:
+      - redis
+    networks:
+      - fundnflow-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5002/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: ./services/notification-service/Dockerfile
+    container_name: fundnflow-notification-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: ${NOTIFICATION_SERVICE_PORT:-5007}
+      REDIS_URI: ${REDIS_URI:-redis://:${REDIS_PASSWORD:-redis123}@redis:6379}
+      SMS_PROVIDER: ${SMS_PROVIDER:-twilio}
+      FROM_EMAIL: ${FROM_EMAIL:-noreply@fundnflow.com}
+      SMTP_HOST: ${SMTP_HOST:-smtp}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-demo}
+      SMTP_PASS: ${SMTP_PASS:-demo}
+      LOG_LEVEL: ${LOG_LEVEL}
+    ports:
+      - "${NOTIFICATION_SERVICE_PORT:-5007}:${NOTIFICATION_SERVICE_PORT:-5007}"
+    depends_on:
+      - redis
+    networks:
+      - fundnflow-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5007/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  audit-service:
+    build:
+      context: .
+      dockerfile: ./services/audit-service/Dockerfile
+    container_name: fundnflow-audit-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      AUDIT_SERVICE_PORT: ${AUDIT_SERVICE_PORT:-5015}
+      MONGODB_URI: ${MONGODB_URI}
+      REDIS_URI: ${REDIS_URI:-redis://:${REDIS_PASSWORD:-redis123}@redis:6379}
+      LOG_LEVEL: ${LOG_LEVEL}
+    ports:
+      - "${AUDIT_SERVICE_PORT:-5015}:${AUDIT_SERVICE_PORT:-5015}"
+    depends_on:
+      - redis
+    networks:
+      - fundnflow-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5015/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: ./services/ai-service/Dockerfile
+    container_name: fundnflow-ai-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      AI_SERVICE_PORT: ${AI_SERVICE_PORT:-5010}
+      MONGODB_URI: ${MONGODB_URI}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      LOG_LEVEL: ${LOG_LEVEL}
+    ports:
+      - "${AI_SERVICE_PORT:-5010}:${AI_SERVICE_PORT:-5010}"
+    networks:
+      - fundnflow-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5010/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  document-service:
+    build:
+      context: .
+      dockerfile: ./services/document-service/Dockerfile
+    container_name: fundnflow-document-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: ${DOCUMENT_SERVICE_PORT:-5003}
+      MONGODB_URI: ${MONGODB_URI}
+      REDIS_URI: ${REDIS_URI:-redis://:${REDIS_PASSWORD:-redis123}@redis:6379}
+      JWT_SECRET: ${JWT_SECRET}
+      STORAGE_TYPE: ${STORAGE_TYPE:-local}
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      LOCAL_STORAGE_PATH: ${LOCAL_STORAGE_PATH:-/app/uploads}
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL:-http://auth-service:5001}
+      NOTIFICATION_SERVICE_URL: ${NOTIFICATION_SERVICE_URL:-http://notification-service:5007}
+      LOG_LEVEL: ${LOG_LEVEL}
+    ports:
+      - "${DOCUMENT_SERVICE_PORT:-5003}:${DOCUMENT_SERVICE_PORT:-5003}"
+    depends_on:
+      - redis
+    networks:
+      - fundnflow-network
+    volumes:
+      - document_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5003/api/documents/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  redis_data:
+  document_uploads:
+
+networks:
+  fundnflow-network:
+    driver: bridge

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules
+**/node_modules
+.pnpm-store
+
+# VCS
+.git
+.gitignore
+
+# Build outputs
+dist
+build
+.turbo
+
+# Logs
+logs
+**/*.log
+
+# Env files
+.env
+.env.*
+
+# Cache
+.cache
+.parcel-cache
+
+# Misc
+tmp
+temp
+uploads
+public/uploads
+coverage
+*.tgz
+

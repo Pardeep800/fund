@@ -1,0 +1,23 @@
+services:
+  document-service:
+    command: pnpm dev
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=1
+    volumes:
+      # Mount only the document-service source for fast reloads
+      - ./services/document-service:/app/services/document-service
+      # Keep container node_modules intact (prevents host from shadowing it)
+      - /app/services/document-service/node_modules
+      # Persist uploads
+      - document_uploads:/app/uploads
+  ai-service:
+    command: pnpm dev
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=1
+      - REDIS_URI=${REDIS_URI:-redis://:${REDIS_PASSWORD:-redis123}@redis:6379}
+    volumes:
+      - ./services/ai-service:/app/services/ai-service
+      - /app/services/ai-service/node_modules
+

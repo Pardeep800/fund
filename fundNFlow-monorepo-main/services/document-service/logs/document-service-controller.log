@@ -1,0 +1,40 @@
+{"documentId":"09c11ae3-81dc-4890-8a46-218c65826b7a","filename":"WhatsApp Image 2025-10-14 at 5.00.10 PM (1).pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T07:13:11.875Z","uploadedBy":"68fc7fe6c5e34a1bfaa813b1"}
+{"count":10,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T07:17:33.871Z","total":10}
+{"count":10,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T07:17:47.059Z","total":10}
+{"count":10,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T07:17:48.883Z","total":10}
+{"documentId":"b408c670-b6a5-4aaa-a0c7-2700b6667b59","filename":"Scenario_Based_Interview_Questions_Answers_Examples (1).pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T07:23:08.332Z","uploadedBy":"68fc7fe6c5e34a1bfaa813b1"}
+{"count":11,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T07:23:07.007Z","total":11}
+{"documentId":"c2a648a9-5e3c-466d-a047-b2aa5487918e","filename":"file.pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T07:23:39.142Z","uploadedBy":"68edef571126ffc4655ed04d"}
+{"documentId":"c03c7827-36ae-4762-b8f8-b63dcde57c5b","filename":"file.pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T07:23:46.777Z","uploadedBy":"68edef571126ffc4655ed04d"}
+{"documentId":"3d0c9437-e30d-414d-a914-6d4bb66e636d","filename":"file.pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T07:24:22.020Z","uploadedBy":"68edef571126ffc4655ed04d"}
+{"documentId":"5b2ca1f2-c8ad-4800-8088-5d011103702a","filename":"file.pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T07:24:34.160Z","uploadedBy":"68edef571126ffc4655ed04d"}
+{"documentId":"970d562d-c965-4613-bc56-b7f5cdfa60a6","filename":"file.pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T07:25:23.246Z","uploadedBy":"68edef571126ffc4655ed04d"}
+{"documentId":"790ed5d9-49fa-4b38-bce0-d793d890b7e5","filename":"file.pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T07:25:35.501Z","uploadedBy":"68edef571126ffc4655ed04d"}
+{"count":17,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T07:26:09.102Z","total":17}
+{"count":17,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T07:26:09.315Z","total":17}
+{"count":17,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T07:28:13.453Z","total":17}
+{"count":17,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T09:12:31.549Z","total":17}
+{"documentId":"daef9956-fd6f-47a7-be28-845cd3db5a50","filename":"WhatsApp Image 2025-10-16 at 2.51.51 PM.pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T09:23:51.351Z","uploadedBy":"68fc7fe6c5e34a1bfaa813b1"}
+{"count":18,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T09:23:51.473Z","total":18}
+{"count":18,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T09:24:13.728Z","total":18}
+{"count":18,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T09:28:14.991Z","total":18}
+{"count":18,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T09:28:15.514Z","total":18}
+{"documentId":"ea357767-b7f6-4fc6-a8ac-b0b26345138b","filename":"Questions_Round_01.pdf","level":"info","message":"Document uploaded successfully","service":"document-service-controller","timestamp":"2025-10-28T09:30:55.443Z","uploadedBy":"68fc7fe6c5e34a1bfaa813b1"}
+{"count":19,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T09:30:55.584Z","total":19}
+{"count":19,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-28T09:36:16.480Z","total":19}
+{"count":19,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-29T06:24:10.288Z","total":19}
+{"count":19,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-29T06:24:10.510Z","total":19}
+{"error":"Document not found","level":"error","message":"Delete document failed","service":"document-service-controller","timestamp":"2025-10-29T06:25:38.145Z"}
+{"error":"Document not found","level":"error","message":"Delete document failed","service":"document-service-controller","timestamp":"2025-10-29T06:25:53.235Z"}
+{"error":"Document not found","level":"error","message":"Delete document failed","service":"document-service-controller","timestamp":"2025-10-29T06:26:39.159Z"}
+{"error":"Document not found","level":"error","message":"Delete document failed","service":"document-service-controller","timestamp":"2025-10-29T06:31:04.664Z"}
+{"count":19,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-29T06:31:16.474Z","total":19}
+{"count":19,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-29T06:31:16.709Z","total":19}
+{"error":"Document not found","level":"error","message":"Delete document failed","service":"document-service-controller","timestamp":"2025-10-29T06:33:41.710Z"}
+{"count":19,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-29T06:53:55.088Z","total":19}
+{"count":19,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-29T06:53:55.288Z","total":19}
+{"documentId":"ea357767-b7f6-4fc6-a8ac-b0b26345138b","level":"info","message":"Document deleted","service":"document-service-controller","timestamp":"2025-10-29T07:35:11.174Z"}
+{"count":18,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-29T07:35:12.094Z","total":18}
+{"documentId":"96e65f55-c1aa-4c75-9770-4ff95d06c882","error":"The specified blob does not exist.\nRequestId:53d45d51-301e-000a-7ca6-483870000000\nTime:2025-10-29T07:35:24.2752884Z","level":"warn","message":"Storage delete failed, continuing to soft-delete record","service":"document-service-controller","timestamp":"2025-10-29T07:35:22.950Z"}
+{"documentId":"96e65f55-c1aa-4c75-9770-4ff95d06c882","level":"info","message":"Document deleted","service":"document-service-controller","timestamp":"2025-10-29T07:35:23.153Z"}
+{"count":17,"level":"info","message":"Documents retrieved successfully","page":1,"service":"document-service-controller","timestamp":"2025-10-29T07:35:23.356Z","total":17}

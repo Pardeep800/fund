@@ -1,0 +1,503 @@
+{
+  "info": {
+    "_postman_id": "8c4f7d4c-3c9e-4a3f-9d9a-3c6f7c2f2e11",
+    "name": "FundNflow - AI Service",
+    "description": "AI Service API Collection for financial document analysis, SME loan eligibility scoring, and creditworthiness assessment. Supports job-based processing, Azure blob storage integration, and RBI/DPDPA compliant workflows.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Service Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/health",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "health"]
+            },
+            "description": "Check if the AI service is running and healthy."
+          },
+          "response": []
+        }
+      ],
+      "description": "Health check endpoints"
+    },
+    {
+      "name": "Synchronous Analysis",
+      "item": [
+        {
+          "name": "Analyze Raw Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Company XYZ: Annual revenue ₹12Cr, EBITDA margin 12%, DSCR 1.4, vintage 3 years, profit-making.\",\n  \"metadata\": {\n    \"vintageYears\": 3,\n    \"businessType\": \"manufacturing\",\n    \"industry\": \"textiles\"\n  },\n  \"bankCriteria\": {\n    \"minDSCR\": 1.2,\n    \"minCreditScore\": 650,\n    \"minTurnover\": 10000000\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/analyze",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "analyze"]
+            },
+            "description": "Analyze raw financial text synchronously. Returns immediate results with metrics, creditworthiness score, eligibility status, recommendations, and bank matches."
+          },
+          "response": []
+        },
+        {
+          "name": "Parse PDF (Upload)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "{{sample_pdf_path}}",
+                  "description": "PDF file to parse"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/parse",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "parse"]
+            },
+            "description": "Upload and parse a PDF file to extract text. Returns the extracted text content."
+          },
+          "response": []
+        },
+        {
+          "name": "Analyze Document (Upload + Analyze)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "{{sample_pdf_path}}",
+                  "description": "PDF document to analyze"
+                },
+                {
+                  "key": "metadata",
+                  "type": "text",
+                  "value": "{\"vintageYears\":3,\"businessType\":\"manufacturing\"}",
+                  "description": "Optional metadata JSON"
+                },
+                {
+                  "key": "bankCriteria",
+                  "type": "text",
+                  "value": "{\"minDSCR\":1.2,\"minCreditScore\":650}",
+                  "description": "Optional bank criteria JSON"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/analyze-document",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "analyze-document"]
+            },
+            "description": "Upload a PDF, extract text, and analyze in one synchronous call. Returns immediate analysis results."
+          },
+          "response": []
+        },
+        {
+          "name": "Extract by Azure URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://<storage-account>.blob.core.windows.net/<container>/documents/financial_statement.pdf\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/extract",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "extract"]
+            },
+            "description": "Extract text from a PDF stored in Azure Blob Storage. SAS token will be automatically added if configured. Returns extracted text."
+          },
+          "response": []
+        }
+      ],
+      "description": "Synchronous analysis endpoints that return results immediately"
+    },
+    {
+      "name": "Job-Based Processing",
+      "item": [
+        {
+          "name": "Create Analyze Job (Single Document)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://<storage-account>.blob.core.windows.net/<container>/documents/financial_statement.pdf\",\n  \"applicationId\": \"app456\",\n  \"metadata\": {\n    \"vintageYears\": 3,\n    \"businessType\": \"manufacturing\"\n  },\n  \"bankCriteria\": {\n    \"minDSCR\": 1.2,\n    \"minCreditScore\": 650\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/jobs/analyze",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "jobs", "analyze"]
+            },
+            "description": "Create an async analysis job for a single document (URL or text). Returns jobId immediately for status tracking.\n\n**Authentication:** Requires JWT token in Authorization header. userId is automatically extracted from the token."
+          },
+          "response": []
+        },
+        {
+          "name": "Extract Documents (Multi-File Job)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"files\": {\n    \"financial_statement.pdf\": \"https://<storage-account>.blob.core.windows.net/<container>/documents/financial_statement.pdf\",\n    \"bank_statement.pdf\": \"https://<storage-account>.blob.core.windows.net/<container>/documents/bank_statement.pdf\",\n    \"gst_return.pdf\": \"https://<storage-account>.blob.core.windows.net/<container>/documents/gst_return.pdf\",\n    \"it_returns.pdf\": \"https://<storage-account>.blob.core.windows.net/<container>/documents/it_returns.pdf\"\n  },\n  \"applicationId\": \"app456\",\n  \"metadata\": {\n    \"vintageYears\": 3,\n    \"businessType\": \"manufacturing\",\n    \"industry\": \"textiles\",\n    \"loanAmount\": 5000000\n  },\n  \"bankCriteria\": {\n    \"minDSCR\": 1.2,\n    \"minCreditScore\": 650,\n    \"minTurnover\": 10000000\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/jobs/extract",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "jobs", "extract"]
+            },
+            "description": "Job-based multi-file financial document extraction. Processes multiple Azure blob URLs:\n- Downloads documents with SAS token authentication\n- Extracts text from PDFs\n- Anonymizes sensitive information (PAN, GSTIN, account numbers)\n- Analyzes combined content with AI\n- Returns jobId for async status tracking\n\n**Authentication:** Requires JWT token in Authorization header. userId is automatically extracted from the token.\n\n**Response:** Returns jobId, status 'queued', and statusUrl for tracking progress."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{gateway_base_url}}/api/ai/jobs/extract",
+                  "host": ["{{gateway_base_url}}"],
+                  "path": ["api", "ai", "jobs", "extract"]
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Financial document extraction initiated\",\n  \"data\": {\n    \"jobId\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"status\": \"queued\",\n    \"message\": \"Financial document extraction initiated\",\n    \"data\": {\n      \"jobId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"status\": \"queued\",\n      \"totalFiles\": 4,\n      \"estimatedDuration\": 2,\n      \"statusUrl\": \"/jobs/550e8400-e29b-41d4-a716-446655440000\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Job Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/jobs/{{jobId}}",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "jobs", "{{jobId}}"]
+            },
+            "description": "Get the status and result of an analysis job. Returns state (queued/processing/completed/failed), progress, and results if completed."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Extraction Status (Detailed)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/jobs/{{jobId}}/status",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "jobs", "{{jobId}}", "status"]
+            },
+            "description": "Get detailed status of a financial document extraction job. Includes:\n- Progress percentage (0-100)\n- Current stage (downloading/extracting/anonymizing/analyzing/finalizing/completed)\n- Current step description\n- File processing counts\n- Processing times\n- Error messages (if any)"
+          },
+          "response": [
+            {
+              "name": "Processing Status",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{gateway_base_url}}/api/ai/jobs/{{jobId}}/status",
+                  "host": ["{{gateway_base_url}}"],
+                  "path": ["api", "ai", "jobs", "{{jobId}}", "status"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Status retrieved successfully\",\n  \"data\": {\n    \"jobId\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"status\": \"processing\",\n    \"progress\": {\n      \"percentage\": 65,\n      \"stage\": \"analyzing\",\n      \"subText\": \"Analyzing financial documents with AI...\",\n      \"totalFiles\": 4,\n      \"processedFiles\": 4,\n      \"currentStep\": \"AI analysis in progress\"\n    },\n    \"createdAt\": \"2025-01-15T10:30:00.000Z\",\n    \"startedAt\": \"2025-01-15T10:30:05.000Z\",\n    \"completedAt\": null,\n    \"processingTime\": null,\n    \"error\": null,\n    \"results\": null,\n    \"files\": {\n      \"financial_statement.pdf\": \"https://...\",\n      \"bank_statement.pdf\": \"https://...\"\n    }\n  }\n}"
+            },
+            {
+              "name": "Completed Status",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{gateway_base_url}}/api/ai/jobs/{{jobId}}/status",
+                  "host": ["{{gateway_base_url}}"],
+                  "path": ["api", "ai", "jobs", "{{jobId}}", "status"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Status retrieved successfully\",\n  \"data\": {\n    \"jobId\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"status\": \"completed\",\n    \"progress\": {\n      \"percentage\": 100,\n      \"stage\": \"completed\",\n      \"subText\": \"Analysis completed successfully\",\n      \"totalFiles\": 4,\n      \"processedFiles\": 4,\n      \"currentStep\": \"Completed\"\n    },\n    \"createdAt\": \"2025-01-15T10:30:00.000Z\",\n    \"startedAt\": \"2025-01-15T10:30:05.000Z\",\n    \"completedAt\": \"2025-01-15T10:35:20.000Z\",\n    \"processingTime\": 315,\n    \"error\": null,\n    \"results\": {\n      \"analysis\": {\n        \"metrics\": {},\n        \"score\": 75,\n        \"eligibility\": {},\n        \"recommendations\": [],\n        \"matches\": []\n      },\n      \"fileResults\": {},\n      \"summary\": {\n        \"totalFiles\": 4,\n        \"processedFiles\": 4,\n        \"successfulFiles\": 4,\n        \"failedFiles\": 0\n      }\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Job History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/jobs/history",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "jobs", "history"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "{{userId}}",
+                  "description": "Filter by user ID"
+                },
+                {
+                  "key": "applicationId",
+                  "value": "{{applicationId}}",
+                  "description": "Filter by application ID"
+                },
+                {
+                  "key": "status",
+                  "value": "completed",
+                  "description": "Filter by status (queued/processing/completed/failed/cancelled)",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (default: 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Items per page (default: 20)"
+                }
+              ]
+            },
+            "description": "Get paginated history of analysis jobs. Filter by userId, applicationId, or status."
+          },
+          "response": []
+        }
+      ],
+      "description": "Job-based async processing endpoints for handling multiple files and long-running analysis tasks"
+    },
+    {
+      "name": "RBI/DPDPA Compliant",
+      "item": [
+        {
+          "name": "Upload & Analyze (Secure)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "{{sample_pdf_path}}",
+                  "description": "Financial document PDF"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{gateway_base_url}}/api/ai/secure/upload-analyze",
+              "host": ["{{gateway_base_url}}"],
+              "path": ["api", "ai", "secure", "upload-analyze"]
+            },
+            "description": "RBI/DPDPA compliant endpoint for secure financial document processing:\n\n**Security Features:**\n- JWT authentication required\n- Server-side AES-256-GCM encryption before upload\n- Documents stored in Azure Blob Storage (India region)\n- Sensitive data anonymization (PAN, GSTIN, account numbers)\n- AI processing in Azure OpenAI Service (India region)\n- Encrypted result storage\n- Comprehensive audit logging\n\n**Compliance:**\n- All data processing within India\n- Encryption at rest and in transit\n- Anonymization before AI processing\n- Immutable audit trails"
+          },
+          "response": []
+        }
+      ],
+      "description": "RBI and DPDPA compliant endpoints with encryption, anonymization, and India-region processing"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "gateway_base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "ai_service_url",
+      "value": "http://localhost:5010",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string",
+      "description": "JWT authentication token"
+    },
+    {
+      "key": "sample_pdf_path",
+      "value": "C:/Users/Lenovo/Downloads/sample.pdf",
+      "type": "string",
+      "description": "Path to sample PDF file for testing"
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "type": "string",
+      "description": "Job ID from extract/create job responses"
+    },
+    {
+      "key": "userId",
+      "value": "user123",
+      "type": "string",
+      "description": "User ID for filtering history"
+    },
+    {
+      "key": "applicationId",
+      "value": "app456",
+      "type": "string",
+      "description": "Application ID for filtering history"
+    }
+  ]
+}

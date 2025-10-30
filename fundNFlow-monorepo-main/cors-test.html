@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CORS Test for Document Upload</title>
+</head>
+
+<body>
+    <h1>CORS Test for Document Upload</h1>
+
+    <div>
+        <h3>Test 1: Direct Document Service</h3>
+        <button onclick="testDirectService()">Test Direct Service (port 5003)</button>
+        <div id="direct-result"></div>
+    </div>
+
+    <div>
+        <h3>Test 2: Through API Gateway</h3>
+        <button onclick="testApiGateway()">Test API Gateway (port 5000)</button>
+        <div id="gateway-result"></div>
+    </div>
+
+    <div>
+        <h3>Test 3: File Upload Test</h3>
+        <input type="file" id="fileInput" />
+        <button onclick="testFileUpload()">Test File Upload</button>
+        <div id="upload-result"></div>
+    </div>
+
+    <script>
+        function testDirectService() {
+            const resultDiv = document.getElementById('direct-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            fetch('http://localhost:5003/health', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+                .then(response => {
+                    resultDiv.innerHTML = `✅ Direct Service Success: ${response.status}`;
+                    return response.json();
+                })
+                .then(data => {
+                    resultDiv.innerHTML += `<br>Response: ${JSON.stringify(data)}`;
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = `❌ Direct Service Error: ${error.message}`;
+                });
+        }
+
+        function testApiGateway() {
+            const resultDiv = document.getElementById('gateway-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            fetch('http://localhost:5000/api/documents/health', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+                .then(response => {
+                    resultDiv.innerHTML = `✅ API Gateway Success: ${response.status}`;
+                    return response.json();
+                })
+                .then(data => {
+                    resultDiv.innerHTML += `<br>Response: ${JSON.stringify(data)}`;
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = `❌ API Gateway Error: ${error.message}`;
+                });
+        }
+
+        function testFileUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const resultDiv = document.getElementById('upload-result');
+
+            if (!fileInput.files[0]) {
+                resultDiv.innerHTML = 'Please select a file first';
+                return;
+            }
+
+            resultDiv.innerHTML = 'Testing file upload...';
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            fetch('http://localhost:5000/api/documents/upload', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer test-token', // You'll need a real token
+                },
+                body: formData
+            })
+                .then(response => {
+                    resultDiv.innerHTML = `✅ Upload Success: ${response.status}`;
+                    return response.json();
+                })
+                .then(data => {
+                    resultDiv.innerHTML += `<br>Response: ${JSON.stringify(data)}`;
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = `❌ Upload Error: ${error.message}`;
+                });
+        }
+    </script>
+</body>
+
+</html>

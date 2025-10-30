@@ -1,0 +1,37 @@
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-28T11:50:00.099Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-28T12:42:30.964Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T04:57:07.690Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T05:17:09.246Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T05:17:18.669Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T05:17:31.624Z"}
+{"error":"connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017","level":"error","message":"Failed to start server","service":"ai-service-server","timestamp":"2025-10-29T05:48:34.708Z"}
+{"error":"connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017","level":"error","message":"Failed to start server","service":"ai-service-server","timestamp":"2025-10-29T06:01:56.830Z"}
+{"error":"connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017","level":"error","message":"Failed to start server","service":"ai-service-server","timestamp":"2025-10-29T06:02:13.839Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T08:53:04.681Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T08:53:04.692Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T09:00:46.064Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T09:00:46.129Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T09:01:25.141Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T09:01:25.195Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T09:01:31.662Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T09:01:31.696Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T09:01:44.181Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T09:01:44.232Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T09:02:15.534Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T09:02:15.587Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T09:02:23.002Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T09:02:23.071Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T10:11:10.124Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T10:11:10.200Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T10:56:42.722Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T10:56:43.067Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T11:09:36.384Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T11:09:36.504Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T11:42:07.705Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T11:42:07.860Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T11:42:24.011Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T11:42:24.118Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T11:42:57.856Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T11:42:57.951Z"}
+{"level":"info","message":"✅ MongoDB connected successfully","service":"ai-service-server","timestamp":"2025-10-29T11:57:21.568Z"}
+{"level":"info","message":"🚀 AI Service server running on port 5010","service":"ai-service-server","timestamp":"2025-10-29T11:57:21.618Z"}

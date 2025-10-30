@@ -1,0 +1,14 @@
+{
+  "name": "@fundnflow/errors",
+  "version": "1.0.0",
+  "description": "Custom error classes and error handling",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

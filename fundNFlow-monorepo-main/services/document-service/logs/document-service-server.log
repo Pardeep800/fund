@@ -1,0 +1,25 @@
+{"level":"info","message":"Starting Document Service...","service":"document-service-server","timestamp":"2025-10-28T07:04:47.205Z"}
+{"level":"info","message":"Database connections initialized","service":"document-service-server","timestamp":"2025-10-28T07:04:49.412Z"}
+{"level":"info","message":"🚀 Document Service server running on port 5003","service":"document-service-server","timestamp":"2025-10-28T07:04:49.429Z"}
+{"level":"info","message":"Environment: development","service":"document-service-server","timestamp":"2025-10-28T07:04:49.429Z"}
+{"level":"info","message":"Process ID: 35","service":"document-service-server","timestamp":"2025-10-28T07:04:49.430Z"}
+{"level":"info","message":"Starting Document Service...","service":"document-service-server","timestamp":"2025-10-28T12:22:27.372Z"}
+{"level":"info","message":"Database connections initialized","service":"document-service-server","timestamp":"2025-10-28T12:22:29.822Z"}
+{"level":"info","message":"🚀 Document Service server running on port 5003","service":"document-service-server","timestamp":"2025-10-28T12:22:29.865Z"}
+{"level":"info","message":"Environment: development","service":"document-service-server","timestamp":"2025-10-28T12:22:29.866Z"}
+{"level":"info","message":"Process ID: 2182","service":"document-service-server","timestamp":"2025-10-28T12:22:29.866Z"}
+{"level":"info","message":"Starting Document Service...","service":"document-service-server","timestamp":"2025-10-28T12:23:18.745Z"}
+{"level":"info","message":"Database connections initialized","service":"document-service-server","timestamp":"2025-10-28T12:23:20.843Z"}
+{"level":"info","message":"🚀 Document Service server running on port 5003","service":"document-service-server","timestamp":"2025-10-28T12:23:20.864Z"}
+{"level":"info","message":"Environment: development","service":"document-service-server","timestamp":"2025-10-28T12:23:20.865Z"}
+{"level":"info","message":"Process ID: 2262","service":"document-service-server","timestamp":"2025-10-28T12:23:20.866Z"}
+{"level":"info","message":"Starting Document Service...","service":"document-service-server","timestamp":"2025-10-29T04:57:18.974Z"}
+{"level":"info","message":"Database connections initialized","service":"document-service-server","timestamp":"2025-10-29T04:57:20.882Z"}
+{"level":"info","message":"🚀 Document Service server running on port 5003","service":"document-service-server","timestamp":"2025-10-29T04:57:20.890Z"}
+{"level":"info","message":"Environment: development","service":"document-service-server","timestamp":"2025-10-29T04:57:20.890Z"}
+{"level":"info","message":"Process ID: 41","service":"document-service-server","timestamp":"2025-10-29T04:57:20.891Z"}
+{"level":"info","message":"Starting Document Service...","service":"document-service-server","timestamp":"2025-10-29T05:58:17.145Z"}
+{"level":"info","message":"Database connections initialized","service":"document-service-server","timestamp":"2025-10-29T05:58:18.722Z"}
+{"level":"info","message":"🚀 Document Service server running on port 5003","service":"document-service-server","timestamp":"2025-10-29T05:58:18.731Z"}
+{"level":"info","message":"Environment: development","service":"document-service-server","timestamp":"2025-10-29T05:58:18.742Z"}
+{"level":"info","message":"Process ID: 40","service":"document-service-server","timestamp":"2025-10-29T05:58:18.743Z"}

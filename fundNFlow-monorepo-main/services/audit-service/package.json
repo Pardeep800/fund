@@ -1,0 +1,21 @@
+{
+  "name": "@fundnflow/audit-service",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.0.3",
+    "morgan": "^1.10.0",
+    "cors": "^2.8.5",
+    "helmet": "^8.1.0",
+    "@fundnflow/event-bus": "workspace:*",
+    "@fundnflow/logger": "workspace:*"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

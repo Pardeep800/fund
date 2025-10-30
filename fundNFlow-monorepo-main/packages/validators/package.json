@@ -1,0 +1,17 @@
+{
+  "name": "@fundnflow/validators",
+  "version": "1.0.0",
+  "description": "Validation schemas and middleware",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "joi": "^17.11.0",
+    "@fundnflow/errors": "workspace:*"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

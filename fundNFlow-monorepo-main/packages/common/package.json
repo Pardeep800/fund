@@ -1,0 +1,11 @@
+{
+  "name": "@fundnflow/common",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "type": "commonjs",
+  "dependencies": {
+    "joi": "^17.13.3",
+    "pino": "^9.3.2"
+  }
+}
